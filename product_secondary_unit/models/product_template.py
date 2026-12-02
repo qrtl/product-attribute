@@ -1,6 +1,6 @@
 # Copyright 2018 Tecnativa - Sergio Teruel
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
-from odoo import api, fields, models
+from odoo import _, api, fields, models
 
 
 class ProductTemplate(models.Model):
@@ -69,8 +69,8 @@ class ProductTemplate(models.Model):
             return None
         return {
             "warning": {
-                "title": self.env._("Warning"),
-                "message": self.env._(
+                "title": _("Warning"),
+                "message": _(
                     "Product variants have distinct secondary units:"
                     "\n{secondary_uom}\n"
                     "All variants will be written with the new secondary unit."
@@ -86,7 +86,7 @@ class ProductTemplate(models.Model):
             return templates
         # The inverse cannot reach the variant at create time, as it does not
         # exist yet, so the given values are written again once it does.
-        for template, vals in zip(templates, vals_list, strict=True):
+        for template, vals in zip(templates, vals_list):
             related_vals = {fname: vals[fname] for fname in fnames if vals.get(fname)}
             if related_vals:
                 template.write(related_vals)
